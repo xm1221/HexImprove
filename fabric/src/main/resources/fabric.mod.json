@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "heximprove",
+  "version": "${version}",
+  "name": "HexImprove",
+  "description": "Performance optimizations and quality-of-life fixes for Hex Casting and its ecosystem.",
+  "authors": [
+    "xm1221"
+  ],
+  "contact": {
+    "sources": "https://github.com/xm1221/HexImprove"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      {
+        "adapter": "kotlin",
+        "value": "cn.xm1221.heximprove.fabric.FabricHexImprove"
+      }
+    ]
+  },
+  "mixins": [
+    "heximprove-common.mixins.json",
+    "heximprove-fabric.mixins.json"
+  ],
+  "depends": {
+    "minecraft": "${minecraft}",
+    "fabricloader": ">=${fabric_loader}",
+    "fabric-language-kotlin": ">=${kotlin_fabric}",
+    "hexcasting": ">=${hexcasting}"
+  },
+  "suggests": {
+    "hexal": "*"
+  }
+}
