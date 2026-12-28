@@ -17,6 +17,7 @@ loom {
 
 dependencies {
     forge(libs.forge)
+    modApi(libs.architectury.forge)
     implementation(libs.kotlin.forge)
 
     // Hex Casting is our sole hard mod dependency.
@@ -45,6 +46,7 @@ tasks {
             "version" to project.version.toString(),
             "minecraft" to libs.versions.minecraft.get(),
             "forge_dependency" to libs.versions.forge.dependency.get(),
+            "architectury" to libs.versions.architectury.asProvider().get(),
             "hexcasting" to libs.versions.hexcasting.get(),
         )
         inputs.properties(props)

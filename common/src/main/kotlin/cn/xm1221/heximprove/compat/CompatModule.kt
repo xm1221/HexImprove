@@ -1,8 +1,8 @@
 package cn.xm1221.heximprove.compat
 
 import cn.xm1221.heximprove.HexImprove
-import cn.xm1221.heximprove.HexImprovePlatform
 import cn.xm1221.heximprove.compat.hexal.HexalCompat
+import dev.architectury.platform.Platform
 
 /**
  * Optional addon compatibility module.
@@ -27,7 +27,7 @@ object HexImproveCompat {
     }
 
     private fun register(modId: String, factory: () -> CompatModule) {
-        if (!HexImprovePlatform.INSTANCE.isModLoaded(modId)) {
+        if (!Platform.isModLoaded(modId)) {
             return
         }
         try {
