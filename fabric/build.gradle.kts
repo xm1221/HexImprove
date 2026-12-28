@@ -18,6 +18,7 @@ dependencies {
     modLocalRuntime(libs.fabric.api)
     modLocalRuntime(libs.paucal.fabric)
     modLocalRuntime(libs.patchouli.fabric)
+    modCompileOnly(libs.cardinalComponents)
     modLocalRuntime(libs.cardinalComponents)
     modLocalRuntime(libs.inline.fabric) { isTransitive = false }
     modLocalRuntime(libs.clothConfig.fabric) {

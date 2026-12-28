@@ -5,7 +5,13 @@
   "plugin": "cn.xm1221.heximprove.mixin.HexImproveMixinPlugin",
   "compatibilityLevel": "JAVA_17",
   "refmap": "heximprove-common.refmap.json",
-  "mixins": [],
+  "mixins": [
+    "CircleCastEnvMixin",
+    "OpBeepSpellMixin",
+    "ParticleSprayMixin",
+    "PlayerBasedSpiralEnvMixin",
+    "StaffCastEnvMixin"
+  ],
   "client": [],
   "injectors": {
     "defaultRequire": 1

@@ -5,7 +5,9 @@
   "plugin": "cn.xm1221.heximprove.mixin.HexImproveMixinPlugin",
   "compatibilityLevel": "JAVA_17",
   "refmap": "heximprove-forge.refmap.json",
-  "mixins": [],
+  "mixins": [
+    "CapSyncersMixin"
+  ],
   "client": [],
   "injectors": {
     "defaultRequire": 1
