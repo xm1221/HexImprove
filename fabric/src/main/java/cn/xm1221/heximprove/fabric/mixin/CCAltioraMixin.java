@@ -1,0 +1,31 @@
+package cn.xm1221.heximprove.fabric.mixin;
+
+import at.petrak.hexcasting.fabric.cc.CCAltiora;
+import cn.xm1221.heximprove.api.StateSyncCoalescer;
+import cn.xm1221.heximprove.config.HexImproveConfig;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import net.minecraft.server.level.ServerPlayer;
+import org.ladysnake.cca.api.v3.component.ComponentKey;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+
+@Mixin(value = CCAltiora.class, remap = false)
+public abstract class CCAltioraMixin {
+    @WrapOperation(
+            method = "setAltiora",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lorg/ladysnake/cca/api/v3/component/ComponentKey;sync(Ljava/lang/Object;)V"
+            )
+    )
+    private void heximprove$coalesceAltioraSync(ComponentKey<?> key, Object provider, Operation<Void> original) {
+        if (provider instanceof ServerPlayer player
+                && HexImproveConfig.coalescePlayerStateSync()
+                && !StateSyncCoalescer.isFlushing()) {
+            StateSyncCoalescer.markDirty(player.getUUID(), StateSyncCoalescer.SyncKind.ALTIORA);
+            return;
+        }
+        original.call(key, provider);
+    }
+}
