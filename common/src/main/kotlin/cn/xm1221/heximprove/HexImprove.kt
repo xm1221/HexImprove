@@ -1,6 +1,7 @@
 package cn.xm1221.heximprove
 
 import cn.xm1221.heximprove.api.HexImprovePacketLimiter
+import cn.xm1221.heximprove.api.StateSyncCoalescer
 import cn.xm1221.heximprove.command.HexImproveCommands
 import cn.xm1221.heximprove.compat.HexImproveCompat
 import cn.xm1221.heximprove.config.HexImproveConfig
@@ -35,10 +36,12 @@ object HexImprove {
         CommandRegistrationEvent.EVENT.register { dispatcher, _, _ ->
             HexImproveCommands.register(dispatcher)
         }
-        TickEvent.SERVER_POST.register {
+        TickEvent.SERVER_POST.register { server ->
+            StateSyncCoalescer.flush(server)
             HexImprovePacketLimiter.flushAndReset()
         }
         LifecycleEvent.SERVER_STOPPING.register {
+            StateSyncCoalescer.clearAll()
             HexImprovePacketLimiter.clearAll()
         }
 

@@ -19,6 +19,10 @@ dependencies {
     // Dev-runtime transitive dependencies required to launch Hex Casting in dev only.
     modLocalRuntime(libs.fabric.api)
     modLocalRuntime(libs.paucal.fabric) { isTransitive = false }
+    modCompileOnly(libs.cardinalComponents.base)
+    modCompileOnly(libs.cardinalComponents.entity)
+    modCompileOnly(libs.cardinalComponents.item)
+    modCompileOnly(libs.cardinalComponents.block)
     modLocalRuntime(libs.cardinalComponents.base)
     modLocalRuntime(libs.cardinalComponents.entity)
     modLocalRuntime(libs.cardinalComponents.item)

@@ -4,7 +4,9 @@
   "package": "cn.xm1221.heximprove.neoforge.mixin",
   "plugin": "cn.xm1221.heximprove.mixin.HexImproveMixinPlugin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": [],
+  "mixins": [
+    "CapSyncersMixin"
+  ],
   "client": [],
   "injectors": {
     "defaultRequire": 1

@@ -4,5 +4,6 @@ enum class PacketType(val id: String) {
     PARTICLE("particle"),
     PATTERN("pattern"),
     BEEP("beep"),
+    SOUND("sound"),
     UNKNOWN("unknown"),
 }

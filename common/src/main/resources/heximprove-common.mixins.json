@@ -6,8 +6,11 @@
   "compatibilityLevel": "JAVA_21",
   "refmap": "heximprove-common.refmap.json",
   "mixins": [
+    "CircleCastEnvMixin",
+    "OpBeepSpellMixin",
     "ParticleSprayMixin",
-    "PlayerBasedSpiralEnvMixin"
+    "PlayerBasedSpiralEnvMixin",
+    "StaffCastEnvMixin"
   ],
   "client": [],
   "injectors": {
