@@ -12,7 +12,10 @@ dependencies {
     neoForge(libs.neoforge)
     implementation(libs.architectury.neoforge)
 
-    modImplementation(libs.kotlin.neoforge) {
+    // Use `implementation` (not `modImplementation`): Loom remapping strips
+    // META-INF/jarjar/metadata.json from kotlinforforge-neoforge, causing
+    // NoClassDefFoundError: kotlin/jvm/internal/Intrinsics in KotlinLanguageLoader.
+    implementation(libs.kotlin.neoforge) {
         exclude(group = "net.neoforged.fancymodloader", module = "loader")
     }
 
