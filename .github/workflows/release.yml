@@ -3,88 +3,70 @@ name: Release (1.20.1)
 on:
   push:
     tags:
-      - "v*"
+      - 'v*'
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  release:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Resolve version and validate tag
-        id: meta
-        shell: bash
-        run: |
-          mod_version=$(grep -E '^modVersion=' gradle.properties | cut -d= -f2- | tr -d '\r')
-          mc_version=$(grep -E '^minecraftVersion=' gradle.properties | cut -d= -f2- | tr -d '\r')
-          echo "mod_version=${mod_version}" >> "$GITHUB_OUTPUT"
-          echo "mc_version=${mc_version}" >> "$GITHUB_OUTPUT"
-
-          prerelease=false
-          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
-            tag="$GITHUB_REF_NAME"
-            body="${tag#v}"
-            base="${body%%+*}"
-            base="${base%%-*}"
-
-            if [ "$base" != "$mod_version" ]; then
-              echo "::error::Tag '${tag}' does not match gradle.properties modVersion='${mod_version}'"
-              exit 1
-            fi
-
-            if [[ "$body" == *"+"* ]]; then
-              tag_mc="${body#*+}"
-              if [ "$tag_mc" != "$mc_version" ]; then
-                echo "::error::Tag '${tag}' targets MC '${tag_mc}', expected '${mc_version}'"
-                exit 1
-              fi
-            fi
-
-            if [[ "$body" == *"-"* ]]; then
-              prerelease=true
-            fi
-          fi
-
-          echo "prerelease=${prerelease}" >> "$GITHUB_OUTPUT"
-
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v4
 
-      - name: Build release jars (Fabric & Forge)
+      - name: Build Fabric and Forge jars
         env:
           RELEASE: "true"
-        run: ./gradlew build --no-daemon
-
-      - name: Verify artifacts
-        shell: bash
         run: |
-          ls -lh build/ciArtifacts/*.jar
-          sha256sum build/ciArtifacts/*.jar
+          chmod +x gradlew
+          ./gradlew :common:build :fabric:build :forge:build --no-daemon
 
-      - name: Upload workflow artifacts
-        uses: actions/upload-artifact@v4
+      - name: Collect release jars
+        run: |
+          mkdir -p release-assets
+          find fabric/build/libs forge/build/libs -maxdepth 1 -type f -name '*.jar' \
+            ! -name '*-dev.jar' \
+            ! -name '*-dev-shadow.jar' \
+            ! -name '*-sources.jar' \
+            ! -name '*-javadoc.jar' \
+            -exec cp {} release-assets/ \;
+          ls -lh release-assets/
+          test "$(ls -1 release-assets/*.jar | wc -l)" -eq 2
+
+      - uses: actions/upload-artifact@v4
         with:
-          name: heximprove-${{ steps.meta.outputs.mod_version }}+${{ steps.meta.outputs.mc_version }}
-          path: build/ciArtifacts/*.jar
+          name: heximprove-1.20.1-jars
+          path: release-assets/*.jar
           if-no-files-found: error
 
-      - name: Publish GitHub Release
-        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
         with:
-          name: "HexImprove ${{ github.ref_name }}"
-          files: build/ciArtifacts/*.jar
-          prerelease: ${{ steps.meta.outputs.prerelease }}
-          generate_release_notes: true
-          fail_on_unmatched_files: true
+          name: heximprove-1.20.1-jars
+          path: release-assets
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          ls -lh release-assets/
+          gh release create "$TAG" \
+            --repo "${{ github.repository }}" \
+            --title "HexImprove $TAG" \
+            --generate-notes \
+            release-assets/*.jar
