@@ -41,6 +41,7 @@ object HexImproveCommands {
             append(", compat=[").append(compat).append("]\n")
             append("  HexCasting: particleBudget=").append(HexImproveConfig.particlePacketsPerTick())
             append(", beepBudget=").append(HexImproveConfig.beepPacketsPerTick())
+            append(", patternBudget=").append(HexImproveConfig.patternPacketsPerTick())
             append(", skipEmptySpiral=").append(HexImproveConfig.skipEmptySpiralPackets())
             append(", coalesceCapSync=").append(HexImproveConfig.coalescePlayerStateSync())
             append("\n  Hexal: enabled=").append(HexImproveConfig.hexalEnabled())

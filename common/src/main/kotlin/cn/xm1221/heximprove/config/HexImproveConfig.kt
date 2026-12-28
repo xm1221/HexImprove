@@ -79,6 +79,12 @@ object HexImproveConfig {
     }
 
     @JvmStatic
+    fun patternPacketsPerTick(): Int {
+        if (!data.hexCasting.limitPatternPackets) return -1
+        return readIntProperty("hexcasting.patternPacketsPerTick", data.hexCasting.patternPacketsPerTick)
+    }
+
+    @JvmStatic
     fun skipEmptySpiralPackets(): Boolean = data.hexCasting.skipEmptySpiralPackets
 
     @JvmStatic
@@ -120,6 +126,8 @@ object HexImproveConfig {
         val particlePacketsPerTick: Int = 32,
         val limitBeepPackets: Boolean = true,
         val beepPacketsPerTick: Int = 16,
+        val limitPatternPackets: Boolean = true,
+        val patternPacketsPerTick: Int = 32,
         val skipEmptySpiralPackets: Boolean = true,
         val coalescePlayerStateSync: Boolean = true,
     )

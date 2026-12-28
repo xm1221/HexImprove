@@ -6,7 +6,8 @@
   "compatibilityLevel": "JAVA_21",
   "refmap": "heximprove-common.refmap.json",
   "mixins": [
-    "ParticleSprayMixin"
+    "ParticleSprayMixin",
+    "PlayerBasedSpiralEnvMixin"
   ],
   "client": [],
   "injectors": {

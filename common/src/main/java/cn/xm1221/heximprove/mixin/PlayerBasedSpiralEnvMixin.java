@@ -7,7 +7,7 @@ import at.petrak.hexcasting.api.casting.math.HexPattern;
 import cn.xm1221.heximprove.api.HexImprovePacketLimiter;
 import cn.xm1221.heximprove.api.PacketType;
 import cn.xm1221.heximprove.config.HexImproveConfig;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import java.util.Set;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import org.spongepowered.asm.mixin.Final;
@@ -17,16 +17,13 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import java.util.HashSet;
-import java.util.Set;
-
 @Mixin(PlayerBasedSpiralPatternCastEnv.class)
-public abstract class PlayerBaseSprialEnvMixin extends PlayerBasedCastEnv {
+public abstract class PlayerBasedSpiralEnvMixin extends PlayerBasedCastEnv {
     @Shadow(remap = false)
     @Final
     private Set<HexPattern> castPatterns;
 
-    protected PlayerBaseSprialEnvMixin(ServerPlayer caster, InteractionHand castingHand) {
+    protected PlayerBasedSpiralEnvMixin(ServerPlayer caster, InteractionHand castingHand) {
         super(caster, castingHand);
     }
 
@@ -39,10 +36,11 @@ public abstract class PlayerBaseSprialEnvMixin extends PlayerBasedCastEnv {
             cancellable = true,
             remap = false
     )
-    private void heximprove$skipEmptySpiral(CastingImage image, CallbackInfo ci) {
-        if ((HexImproveConfig.skipEmptySpiralPackets() && this.castPatterns.isEmpty()) || !HexImprovePacketLimiter.tryAcquire(this.world, PacketType.PATTERN,HexImproveConfig.particlePacketsPerTick())) {
-            castPatterns.clear();
+    private void heximprove$limitSpiralPackets(CastingImage image, CallbackInfo ci) {
+        if ((HexImproveConfig.skipEmptySpiralPackets() && this.castPatterns.isEmpty())
+                || !HexImprovePacketLimiter.tryAcquire(this.world, PacketType.PATTERN, HexImproveConfig.patternPacketsPerTick())) {
+            this.castPatterns.clear();
             ci.cancel();
         }
-}
+    }
 }
