@@ -1,32 +1,87 @@
-# HexImprove (1.21.1)
+<div align="center">
 
-Hex Casting（咒法学）性能优化与体验改进模组。
+<img src="common/src/main/resources/assets/heximprove/icon.png" alt="HexImprove icon" width="128" />
 
-## 特性与设计原则
+# HexImprove
 
-- **极简前置**：仅依赖 Hex Casting 本体（以及 Architectury API 和咒法学本身所需的 Kotlin 运行时）；不依赖 Cloth Config、MieLib。
-- **直连 CI 拉取未发布前置**：1.21.1 的 Hex Casting（`ci.blamejared.com/job/petrakat/job/Hexcasting/job/1.21/`）与 PAUCAL（`ci.blamejared.com/job/petrakat/job/PAUCAL/job/1.21/`）均通过 Gradle Ivy 仓库直接拉取，无需往仓库塞大体积本地 jar。
-- **服务端单边友好**：不引入自定义网络包协议，纯服务端安装即可生效，客户端无需强制安装。
-- **可选联动隔离**：针对 Hexal 等附属模组的修复以可选联动实现，通过 `HexImproveMixinPlugin` 在类加载前按 `modid` 自动开关，未安装对应附属时零加载、零崩溃。
-- **统一配置**：使用 `config/heximprove.json`（Gson，4 端格式完全一致），支持 JVM `-D` 启动参数覆盖与 `/heximprove reload` 热重载。
+![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1-62B47A?style=flat-square)
+![Loaders](https://img.shields.io/badge/Loaders-Fabric%20%7C%20NeoForge-4A90E2?style=flat-square)
+![Hex Casting](https://img.shields.io/badge/Hex%20Casting-0.12.0--devel-8D6E63?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square)
 
-## 分支说明
+**Lightweight server-side network optimization for Hex Casting.**
 
-| 分支 | Minecraft 版本 | 支持加载器 | Gradle JDK |
-|---|---|---|---|
-| `main` | `1.20.1` | Fabric + Forge | JDK 17 |
-| `1.21`（当前） | `1.21.1` | Fabric + NeoForge | JDK 21 |
+English | [简体中文](README_zh.md)
 
-## 本地构建
+</div>
 
-```bash
-# 确保使用 JDK 21 运行 Gradle（1.21.1 / Loom 1.13）
-./gradlew build
+Caps high-frequency cosmetic/sound packets and coalesces repeated player state syncs during loop casts. No custom network protocol — clients do not need to install it.
+
+> Branches: **`1.21`** (`1.21.1` Fabric + NeoForge, current) | **`main`** (`1.20.1` Fabric + Forge)
+
+---
+
+## What It Fixes
+
+| Target | Mixin | Behavior |
+| --- | --- | --- |
+| `MsgCastParticleS2C` | `ParticleSprayMixin` | Per-dimension, per-tick cap |
+| `MsgBeepS2C` | `OpBeepSpellMixin` | Per-dimension, per-tick cap (keeps `GameEvent.NOTE_BLOCK_PLAY`) |
+| Cast & circle `playSound` | `StaffCastEnvMixin` / `CircleCastEnvMixin` | Per-dimension, per-tick cap |
+| `MsgNewSpiralPatternsS2C` | `PlayerBasedSpiralEnvMixin` | Skips empty packets; per-dimension, per-tick cap for non-empty |
+| `Sentinel` / `Pigment` / `Altiora` | `CapSyncersMixin` / Fabric CCA mixins | Coalesced to once per player per tick |
+
+---
+
+## Configuration & Commands
+
+Config file: `config/heximprove.json` (shared format across all loaders). Negative = unlimited; `0` = drop all.
+
+JVM `-D` overrides:
+
+```text
+-Dhexcasting.particlePacketsPerTick=32
+-Dhexcasting.beepPacketsPerTick=16
+-Dhexcasting.soundPacketsPerTick=16
+-Dhexcasting.patternPacketsPerTick=32
 ```
 
-如需升级 1.21.1 Hex Casting / PAUCAL 的 CI 构建号，修改 `gradle.properties` 中的 `hexcastingCiBuild` / `paucalCiBuild` 以及 `gradle/libs.versions.toml` 中的对应版本号即可。
+Commands (OP level 2): `/heximprove status`, `/heximprove reload` (`-D` overrides still win).
 
-构建产物位于：
-- `fabric/build/libs/heximprove-fabric-*.jar`
-- `neoforge/build/libs/heximprove-neoforge-*.jar`
-- `build/ciArtifacts/`
+---
+
+## Dependencies
+
+| Loader | Required |
+| --- | --- |
+| **Fabric** | Fabric Loader `>=0.19.5`, Fabric Language Kotlin `>=1.13.7+kotlin.2.2.21`, Architectury API `>=13.0.8`, Hex Casting `>=0.12.0-devel` |
+| **NeoForge** | NeoForge `>=21.1`, Kotlin for Forge `>=5`, Architectury API `>=13.0.8`, Hex Casting `>=0.12.0-devel` |
+
+---
+
+## Build & Run
+
+Requires **JDK 21**. Unreleased 1.21.1 Hex Casting & PAUCAL builds are fetched directly from BlameJared Jenkins CI.
+
+```powershell
+# Build common / fabric / neoforge
+.\gradlew.bat :common:build :fabric:build :neoforge:build
+
+# Launch dev client
+.\gradlew.bat :fabric:runClient
+.\gradlew.bat :neoforge:runClient
+```
+
+Release jars are written to `fabric/build/libs/heximprove-fabric-<version>.jar` and `neoforge/build/libs/heximprove-neoforge-<version>.jar`.
+
+---
+
+## Automated Releases
+
+Pushing a `v*` tag (e.g. `v0.1.0+1.21.1`) triggers GitHub Actions to build both Fabric and NeoForge jars and publish a GitHub Release automatically.
+
+---
+
+## License
+
+MIT

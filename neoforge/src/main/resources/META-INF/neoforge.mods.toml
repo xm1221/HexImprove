@@ -6,6 +6,7 @@ license = "MIT"
 modId = "heximprove"
 version = "${version}"
 displayName = "HexImprove"
+logoFile = "assets/heximprove/icon.png"
 authors = "xm1221"
 description = '''Performance optimizations and quality-of-life fixes for Hex Casting and its ecosystem.'''
 

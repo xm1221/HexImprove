@@ -11,6 +11,7 @@
     "sources": "https://github.com/xm1221/HexImprove"
   },
   "license": "MIT",
+  "icon": "assets/heximprove/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": [
