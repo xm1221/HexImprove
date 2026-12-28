@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="common/src/main/resources/assets/heximprove/icon.png" alt="HexImprove icon" width="128" />
+
 # HexImprove
 
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-62B47A?style=flat-square)
