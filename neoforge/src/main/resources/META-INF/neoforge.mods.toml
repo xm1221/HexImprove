@@ -37,6 +37,13 @@ ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.heximprove]]
+modId = "architectury"
+type = "required"
+versionRange = "[${architectury},)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.heximprove]]
 modId = "hexcasting"
 type = "required"
 versionRange = "[0.12.0-devel,)"

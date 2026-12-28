@@ -6,6 +6,6 @@ import net.neoforged.fml.common.Mod
 @Mod(HexImprove.MOD_ID)
 object NeoForgeHexImprove {
     init {
-        HexImprove.init()
+        HexImprove.init("NeoForge")
     }
 }

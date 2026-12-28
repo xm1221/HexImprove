@@ -10,6 +10,7 @@ architectury {
 
 dependencies {
     neoForge(libs.neoforge)
+    implementation(libs.architectury.neoforge)
 
     modImplementation(libs.kotlin.neoforge) {
         exclude(group = "net.neoforged.fancymodloader", module = "loader")
@@ -36,6 +37,7 @@ tasks {
         val props = mapOf(
             "version" to project.version.toString(),
             "minecraft" to libs.versions.minecraft.get(),
+            "architectury" to libs.versions.architectury.asProvider().get(),
             "kotlin_neoforge" to libs.versions.kotlin.neoforge.get(),
             "hexcasting" to libs.versions.hexcasting.get(),
         )

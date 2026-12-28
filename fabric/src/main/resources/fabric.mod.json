@@ -28,6 +28,7 @@
     "minecraft": "${minecraft}",
     "fabricloader": ">=${fabric_loader}",
     "fabric-language-kotlin": ">=${kotlin_fabric}",
+    "architectury": ">=${architectury}",
     "hexcasting": ">=0.12.0-devel"
   },
   "suggests": {

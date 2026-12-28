@@ -1,6 +1,6 @@
 package cn.xm1221.heximprove.command
 
-import cn.xm1221.heximprove.HexImprovePlatform
+import cn.xm1221.heximprove.HexImprove
 import cn.xm1221.heximprove.compat.HexImproveCompat
 import cn.xm1221.heximprove.config.HexImproveConfig
 import com.mojang.brigadier.CommandDispatcher
@@ -37,7 +37,7 @@ object HexImproveCommands {
     private fun sendStatus(source: CommandSourceStack) {
         val compat = HexImproveCompat.activeModIds().ifEmpty { listOf("none") }.joinToString(", ")
         val summary = buildString {
-            append("[HexImprove] platform=").append(HexImprovePlatform.INSTANCE.platformName)
+            append("[HexImprove] platform=").append(HexImprove.platformName)
             append(", compat=[").append(compat).append("]\n")
             append("  HexCasting: particleBudget=").append(HexImproveConfig.particlePacketsPerTick())
             append(", beepBudget=").append(HexImproveConfig.beepPacketsPerTick())

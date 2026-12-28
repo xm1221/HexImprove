@@ -8,6 +8,7 @@ architectury {
 
 dependencies {
     modImplementation(libs.fabric.loader)
+    modImplementation(libs.architectury.fabric)
     modImplementation(libs.kotlin.fabric) {
         exclude(group = "net.fabricmc", module = "fabric-loader")
     }
@@ -41,6 +42,7 @@ tasks {
             "version" to project.version.toString(),
             "minecraft" to libs.versions.minecraft.get(),
             "fabric_loader" to libs.versions.fabric.loader.get(),
+            "architectury" to libs.versions.architectury.asProvider().get(),
             "kotlin_fabric" to libs.versions.kotlin.fabric.get(),
             "hexcasting" to libs.versions.hexcasting.get(),
         )

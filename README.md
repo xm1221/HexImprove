@@ -4,7 +4,7 @@ Hex Casting（咒法学）性能优化与体验改进模组。
 
 ## 特性与设计原则
 
-- **零额外硬前置**：仅硬性依赖 Hex Casting 本体（以及咒法学本身所需的 Kotlin 运行时）；不依赖 Architectury API、Cloth Config、MieLib。
+- **极简前置**：仅依赖 Hex Casting 本体（以及 Architectury API 和咒法学本身所需的 Kotlin 运行时）；不依赖 Cloth Config、MieLib。
 - **直连 CI 拉取未发布前置**：1.21.1 的 Hex Casting（`ci.blamejared.com/job/petrakat/job/Hexcasting/job/1.21/`）与 PAUCAL（`ci.blamejared.com/job/petrakat/job/PAUCAL/job/1.21/`）均通过 Gradle Ivy 仓库直接拉取，无需往仓库塞大体积本地 jar。
 - **服务端单边友好**：不引入自定义网络包协议，纯服务端安装即可生效，客户端无需强制安装。
 - **可选联动隔离**：针对 Hexal 等附属模组的修复以可选联动实现，通过 `HexImproveMixinPlugin` 在类加载前按 `modid` 自动开关，未安装对应附属时零加载、零崩溃。

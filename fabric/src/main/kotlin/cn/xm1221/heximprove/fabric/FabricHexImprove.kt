@@ -5,6 +5,6 @@ import net.fabricmc.api.ModInitializer
 
 object FabricHexImprove : ModInitializer {
     override fun onInitialize() {
-        HexImprove.init()
+        HexImprove.init("Fabric")
     }
 }

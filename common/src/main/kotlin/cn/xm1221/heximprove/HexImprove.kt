@@ -1,7 +1,10 @@
 package cn.xm1221.heximprove
 
+import cn.xm1221.heximprove.command.HexImproveCommands
 import cn.xm1221.heximprove.compat.HexImproveCompat
 import cn.xm1221.heximprove.config.HexImproveConfig
+import dev.architectury.event.events.common.CommandRegistrationEvent
+import dev.architectury.platform.Platform
 import org.apache.logging.log4j.LogManager
 import org.apache.logging.log4j.Logger
 
@@ -12,18 +15,27 @@ object HexImprove {
     val LOGGER: Logger = LogManager.getLogger(MOD_ID)
 
     @Volatile
+    var platformName: String = "unknown"
+        private set
+
+    @Volatile
     private var initialized = false
 
-    fun init() {
+    fun init(loaderName: String) {
         if (initialized) return
         initialized = true
+        platformName = "$loaderName ${Platform.getMinecraftVersion()}"
 
         HexImproveConfig.load()
         HexImproveCompat.initAll()
 
+        CommandRegistrationEvent.EVENT.register { dispatcher, _, _ ->
+            HexImproveCommands.register(dispatcher)
+        }
+
         LOGGER.info(
             "HexImprove initialized on {} (active optional compat: {})",
-            HexImprovePlatform.INSTANCE.platformName,
+            platformName,
             HexImproveCompat.activeModIds().ifEmpty { listOf("none") }.joinToString(", "),
         )
     }

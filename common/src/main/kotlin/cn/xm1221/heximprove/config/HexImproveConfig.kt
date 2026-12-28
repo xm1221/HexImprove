@@ -1,9 +1,9 @@
 package cn.xm1221.heximprove.config
 
 import cn.xm1221.heximprove.HexImprove
-import cn.xm1221.heximprove.HexImprovePlatform
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
+import dev.architectury.platform.Platform
 import java.nio.charset.StandardCharsets
 import java.nio.file.Files
 import java.nio.file.Path
@@ -22,7 +22,7 @@ object HexImproveConfig {
     private var data: ConfigData = ConfigData()
 
     val configPath: Path
-        get() = HexImprovePlatform.INSTANCE.configDir.resolve(FILE_NAME)
+        get() = Platform.getConfigFolder().resolve(FILE_NAME)
 
     val current: ConfigData
         get() = data
