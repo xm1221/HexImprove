@@ -15,42 +15,27 @@
 
 </div>
 
-针对循环施法时的大量视觉/音效包进行按维度每 tick 限流，并合并高频玩家状态同步。不引入自定义网络协议，纯服务端安装即可生效，客户端无需强制安装。
+限制循环施法与高频施法产生的冗余视觉/音效包，并合并重复的玩家状态同步。**只需安装在服务端**，客户端无需安装。
 
-> 分支：**`1.21`**（`1.21.1` Fabric + NeoForge，当前） | **`main`**（`1.20.1` Fabric + Forge）
+前往 [Releases](https://github.com/xm1221/HexImprove/releases) 下载对应版本。
 
----
-
-## 优化内容
-
-| 目标 | Mixin | 行为 |
-| --- | --- | --- |
-| 粒子包（`MsgCastParticleS2C`） | `ParticleSprayMixin` | 按维度每 tick 限流 |
-| 弹奏音符（`MsgBeepS2C`） | `OpBeepSpellMixin` | 按维度每 tick 限流（保留 `GameEvent.NOTE_BLOCK_PLAY`） |
-| 施法与法术环音效（`playSound`） | `StaffCastEnvMixin` / `CircleCastEnvMixin` | 按维度每 tick 限流 |
-| 悬浮图案包（`MsgNewSpiralPatternsS2C`） | `PlayerBasedSpiralEnvMixin` | 跳过空包；非空包按维度每 tick 限流 |
-| 哨卫 / 染色剂 / 翱翔 | `CapSyncersMixin` / Fabric CCA Mixin | 合并为每玩家每 tick 同步一次 |
+> 分支：**`1.21`**（`1.21.1` Fabric + NeoForge） | **`main`**（`1.20.1` Fabric + Forge）
 
 ---
 
-## 配置与命令
+## 功能
 
-配置文件：`config/heximprove.json`（4 端格式一致）。负数表示不限制，`0` 表示完全拦截。
-
-JVM `-D` 参数覆盖：
-
-```text
--Dhexcasting.particlePacketsPerTick=32
--Dhexcasting.beepPacketsPerTick=16
--Dhexcasting.soundPacketsPerTick=16
--Dhexcasting.patternPacketsPerTick=32
-```
-
-管理命令（OP 2 级）：`/heximprove status`、`/heximprove reload`（`-D` 覆盖仍然优先）。
+| 项目 | 效果 |
+| --- | --- |
+| 粒子效果 | 按维度每 tick 限流（默认 `32`） |
+| 弹奏音符 | 按维度每 tick 限流（默认 `16`，仍正常触发幽匿感测体） |
+| 施法与法术环音效 | 按维度每 tick 限流（默认 `16`） |
+| 悬浮图案 | 跳过空包；非空包按维度每 tick 限流（默认 `32`） |
+| 哨卫 / 染色剂 / 翱翔 | 合并为每玩家每 tick 同步一次 |
 
 ---
 
-## 依赖
+## 前置依赖
 
 | 加载器 | 必选前置 |
 | --- | --- |
@@ -59,26 +44,21 @@ JVM `-D` 参数覆盖：
 
 ---
 
-## 构建与运行
+## 配置与命令
 
-需要 **JDK 21**。1.21.1 未发布的 Hex Casting 与 PAUCAL 构建直接通过 BlameJared Jenkins CI 拉取。
+修改 `config/heximprove.json` 后执行 `/heximprove reload`（OP 2 级）即可热重载，`/heximprove status` 查看当前生效值。
 
-```powershell
-# 构建 common / fabric / neoforge
-.\gradlew.bat :common:build :fabric:build :neoforge:build
+- 负数：不限制
+- `0`：完全拦截该类发包
 
-# 启动开发客户端
-.\gradlew.bat :fabric:runClient
-.\gradlew.bat :neoforge:runClient
+也支持用 JVM `-D` 参数覆盖配置文件：
+
+```text
+-Dhexcasting.particlePacketsPerTick=32
+-Dhexcasting.beepPacketsPerTick=16
+-Dhexcasting.soundPacketsPerTick=16
+-Dhexcasting.patternPacketsPerTick=32
 ```
-
-发布包位于 `fabric/build/libs/heximprove-fabric-<version>.jar` 与 `neoforge/build/libs/heximprove-neoforge-<version>.jar`。
-
----
-
-## 自动发版
-
-推送形如 `v*` 的 tag（例如 `v0.1.0+1.21.1`）会自动触发 GitHub Actions：构建 Fabric / NeoForge 双端 jar 并创建对应 GitHub Release 附带发布包。
 
 ---
 
