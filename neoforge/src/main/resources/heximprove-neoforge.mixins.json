@@ -1,10 +1,9 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "cn.xm1221.heximprove.forge.mixin",
+  "package": "cn.xm1221.heximprove.neoforge.mixin",
   "plugin": "cn.xm1221.heximprove.mixin.HexImproveMixinPlugin",
-  "compatibilityLevel": "JAVA_17",
-  "refmap": "heximprove-forge.refmap.json",
+  "compatibilityLevel": "JAVA_21",
   "mixins": [],
   "client": [],
   "injectors": {

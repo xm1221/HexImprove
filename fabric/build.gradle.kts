@@ -8,16 +8,21 @@ architectury {
 
 dependencies {
     modImplementation(libs.fabric.loader)
-    modImplementation(libs.kotlin.fabric)
+    modImplementation(libs.kotlin.fabric) {
+        exclude(group = "net.fabricmc", module = "fabric-loader")
+    }
 
-    // Hex Casting is our sole hard mod dependency.
+    // Hex Casting is our sole hard mod dependency (fetched from BlameJared Jenkins CI).
     modImplementation(libs.hexcasting.fabric) { isTransitive = false }
 
     // Dev-runtime transitive dependencies required to launch Hex Casting in dev only.
     modLocalRuntime(libs.fabric.api)
-    modLocalRuntime(libs.paucal.fabric)
+    modLocalRuntime(libs.paucal.fabric) { isTransitive = false }
+    modLocalRuntime(libs.cardinalComponents.base)
+    modLocalRuntime(libs.cardinalComponents.entity)
+    modLocalRuntime(libs.cardinalComponents.item)
+    modLocalRuntime(libs.cardinalComponents.block)
     modLocalRuntime(libs.patchouli.fabric)
-    modLocalRuntime(libs.cardinalComponents)
     modLocalRuntime(libs.inline.fabric) { isTransitive = false }
     modLocalRuntime(libs.clothConfig.fabric) {
         exclude(group = "net.fabricmc.fabric-api")

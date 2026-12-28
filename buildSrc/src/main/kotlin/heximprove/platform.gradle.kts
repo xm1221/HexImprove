@@ -6,11 +6,16 @@ import kotlin.io.path.div
 
 plugins {
     id("heximprove.minecraft")
-    id("com.github.johnrengelman.shadow")
+    id("com.gradleup.shadow")
 }
 
 val platform: String by project
 val platformCapitalized = platform.replaceFirstChar(Char::uppercase)
+
+fun loomConfig(prefix: String) = when (platform) {
+    "neoforge" -> "${prefix}NeoForge"
+    else -> "$prefix$platformCapitalized"
+}
 
 architectury {
     platformSetupLoomIde()
@@ -26,7 +31,7 @@ configurations {
         extendsFrom(get("common"))
     }
     afterEvaluate {
-        named("development$platformCapitalized") {
+        named(loomConfig("development")) {
             extendsFrom(get("common"))
         }
     }
@@ -34,7 +39,7 @@ configurations {
 
 dependencies {
     "common"(project(":common", "namedElements")) { isTransitive = false }
-    "shadowCommon"(project(":common", "transformProduction$platformCapitalized")) { isTransitive = false }
+    "shadowCommon"(project(":common", loomConfig("transformProduction"))) { isTransitive = false }
 }
 
 sourceSets {

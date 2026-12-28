@@ -1,12 +1,12 @@
-package cn.xm1221.heximprove.forge
+package cn.xm1221.heximprove.neoforge
 
 import cn.xm1221.heximprove.HexImprovePlatform
-import net.minecraftforge.fml.ModList
-import net.minecraftforge.fml.loading.FMLPaths
+import net.neoforged.fml.ModList
+import net.neoforged.fml.loading.FMLPaths
 import java.nio.file.Path
 
-class ForgeHexImprovePlatform : HexImprovePlatform {
-    override val platformName: String = "Forge 1.20.1"
+class NeoForgeHexImprovePlatform : HexImprovePlatform {
+    override val platformName: String = "NeoForge 1.21.1"
 
     override val configDir: Path
         get() = FMLPaths.CONFIGDIR.get()

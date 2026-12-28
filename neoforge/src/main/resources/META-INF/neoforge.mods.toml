@@ -1,5 +1,5 @@
 modLoader = "kotlinforforge"
-loaderVersion = "[4,)"
+loaderVersion = "[5,)"
 license = "MIT"
 
 [[mods]]
@@ -7,33 +7,45 @@ modId = "heximprove"
 version = "${version}"
 displayName = "HexImprove"
 authors = "xm1221"
-displayTest = "IGNORE_ALL_VERSION"
 description = '''Performance optimizations and quality-of-life fixes for Hex Casting and its ecosystem.'''
 
+[[mixins]]
+config = "heximprove-common.mixins.json"
+
+[[mixins]]
+config = "heximprove-neoforge.mixins.json"
+
 [[dependencies.heximprove]]
-modId = "forge"
-mandatory = true
-versionRange = "[${forge_dependency},)"
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.heximprove]]
 modId = "minecraft"
-mandatory = true
-versionRange = "[${minecraft},1.21)"
+type = "required"
+versionRange = "[${minecraft},1.22)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.heximprove]]
+modId = "kotlinforforge"
+type = "required"
+versionRange = "[5,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.heximprove]]
 modId = "hexcasting"
-mandatory = true
-versionRange = "[${hexcasting},)"
+type = "required"
+versionRange = "[0.12.0-devel,)"
 ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.heximprove]]
 modId = "hexal"
-mandatory = false
+type = "optional"
 versionRange = "[0,)"
 ordering = "AFTER"
 side = "BOTH"

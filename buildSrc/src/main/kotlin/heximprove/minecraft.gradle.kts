@@ -18,6 +18,9 @@ loom {
     silentMojangMappingsLicense()
 
     mixin {
+        // Loom 1.7+ disables the legacy Mixin AP by default, which leaves Fabric without an
+        // intermediary refmap for MC-targeting mixins. NeoForge strips this refmap in its build.
+        useLegacyMixinAp.set(true)
         defaultRefmapName = "${base.archivesName.get()}.refmap.json"
     }
 }

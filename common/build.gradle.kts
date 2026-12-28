@@ -3,7 +3,7 @@ plugins {
 }
 
 architectury {
-    common("fabric", "forge")
+    common("fabric", "neoforge")
 }
 
 dependencies {
@@ -13,8 +13,9 @@ dependencies {
     // Never call FabricLoader directly from common runtime code; use HexImprovePlatform instead.
     modCompileOnly(libs.fabric.loader)
 
-    modCompileOnly(libs.hexcasting.common)
-    modCompileOnly(libs.paucal.common)
+    // Fabric Hex Casting jar is intermediary; Loom remaps it to Mojmap for common compilation.
+    modCompileOnly(libs.hexcasting.fabric) { isTransitive = false }
+    modCompileOnly(libs.paucal.common) { isTransitive = false }
 
     libs.mixinExtras.common.also {
         implementation(it)

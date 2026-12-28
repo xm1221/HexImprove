@@ -1,10 +1,10 @@
-package cn.xm1221.heximprove.forge
+package cn.xm1221.heximprove.neoforge
 
 import cn.xm1221.heximprove.HexImprove
-import net.minecraftforge.fml.common.Mod
+import net.neoforged.fml.common.Mod
 
 @Mod(HexImprove.MOD_ID)
-object ForgeHexImprove {
+object NeoForgeHexImprove {
     init {
         HexImprove.init()
     }
