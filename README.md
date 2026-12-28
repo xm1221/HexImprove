@@ -15,42 +15,27 @@ English | [简体中文](README_zh.md)
 
 </div>
 
-Caps high-frequency cosmetic/sound packets and coalesces repeated player state syncs during loop casts. No custom network protocol — clients do not need to install it.
+Reduces outbound network spam from looping or high-frequency hex casts. **Server-side only** — clients do not need to install it.
 
-> Branches: **`main`** (`1.20.1` Fabric + Forge, current) | **`1.21`** (`1.21.1` Fabric + NeoForge)
+Download jars from [Releases](https://github.com/xm1221/HexImprove/releases).
 
----
-
-## What It Fixes
-
-| Target | Mixin | Behavior |
-| --- | --- | --- |
-| `MsgCastParticleS2C` | `ParticleSprayMixin` | Per-dimension, per-tick cap |
-| `MsgBeepS2C` | `OpBeepSpellMixin` | Per-dimension, per-tick cap (keeps `GameEvent.NOTE_BLOCK_PLAY`) |
-| Cast & circle `playSound` | `StaffCastEnvMixin` / `CircleCastEnvMixin` | Per-dimension, per-tick cap |
-| `MsgNewSpiralPatternsS2C` | `PlayerBasedSpiralEnvMixin` | Skips empty packets; per-dimension, per-tick cap for non-empty |
-| `Sentinel` / `Pigment` / `Altiora` | `CapSyncersMixin` / Fabric CCA mixins | Coalesced to once per player per tick |
+> Branches: **`1.21`** (`1.21.1` Fabric + NeoForge) | **`main`** (`1.20.1` Fabric + Forge)
 
 ---
 
-## Configuration & Commands
+## Features
 
-Config file: `config/heximprove.json` (shared format across all loaders). Negative = unlimited; `0` = drop all.
-
-JVM `-D` overrides:
-
-```text
--Dhexcasting.particlePacketsPerTick=32
--Dhexcasting.beepPacketsPerTick=16
--Dhexcasting.soundPacketsPerTick=16
--Dhexcasting.patternPacketsPerTick=32
-```
-
-Commands (OP level 2): `/heximprove status`, `/heximprove reload` (`-D` overrides still win).
+| What | Effect |
+| --- | --- |
+| Cast particles | Per-dimension, per-tick cap (default `32`) |
+| Note (`OpBeep`) | Per-dimension, per-tick cap (default `16`; still triggers sculk sensors) |
+| Cast & spell circle sounds | Per-dimension, per-tick cap (default `16`) |
+| Floating patterns | Skips empty packets; caps non-empty packets per tick (default `32`) |
+| Sentinel / Pigment / Altiora | Batches repeated syncs to once per player per tick |
 
 ---
 
-## Dependencies
+## Requirements
 
 | Loader | Required |
 | --- | --- |
@@ -59,26 +44,21 @@ Commands (OP level 2): `/heximprove status`, `/heximprove reload` (`-D` override
 
 ---
 
-## Build & Run
+## Configuration
 
-Requires **JDK 17**.
+Edit `config/heximprove.json` and run `/heximprove reload` (OP level 2). Use `/heximprove status` to check active values.
 
-```powershell
-# Build common / fabric / forge
-.\gradlew.bat :common:build :fabric:build :forge:build
+- Negative value = unlimited
+- `0` = drop all packets of that type
 
-# Launch dev client
-.\gradlew.bat :fabric:runClient
-.\gradlew.bat :forge:runClient
+Optional JVM `-D` flags override the config file:
+
+```text
+-Dhexcasting.particlePacketsPerTick=32
+-Dhexcasting.beepPacketsPerTick=16
+-Dhexcasting.soundPacketsPerTick=16
+-Dhexcasting.patternPacketsPerTick=32
 ```
-
-Release jars are written to `fabric/build/libs/heximprove-fabric-<version>.jar` and `forge/build/libs/heximprove-forge-<version>.jar`.
-
----
-
-## Automated Releases
-
-Pushing a `v*` tag (e.g. `v0.1.0+1.20.1`) triggers GitHub Actions to build both Fabric and Forge jars and publish a GitHub Release automatically.
 
 ---
 
