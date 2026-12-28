@@ -5,7 +5,9 @@
   "plugin": "cn.xm1221.heximprove.mixin.HexImproveMixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "refmap": "heximprove-common.refmap.json",
-  "mixins": [],
+  "mixins": [
+    "ParitcleSparyMixin"
+  ],
   "client": [],
   "injectors": {
     "defaultRequire": 1
